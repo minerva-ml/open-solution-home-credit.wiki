@@ -1,1 +1,4 @@
-Welcome to the open-solution-home-credit wiki!
+## [Home](Home)
+
+## Open Solutions
+- Solution 1: [LightGBM-1](LightGBM and basic features)
