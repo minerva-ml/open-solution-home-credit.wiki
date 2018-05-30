@@ -11,7 +11,7 @@ Pipeline consists of:
 neptune send --config neptune.yaml main.py train_evaluate_predict --pipeline_name main
 ```
 
-### Perform hyperparameters random search
+### Perform random search on hyperparameters
 ```
 neptune send --config neptune_random_search.yaml main.py train --pipeline_name main
 ```
