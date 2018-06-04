@@ -8,10 +8,10 @@ Pipeline consists of:
 
 ### Run default experiment
 ```
-neptune send --config neptune.yaml main.py train_evaluate_predict --pipeline_name main
+neptune run --config neptune.yaml main.py train_evaluate_predict --pipeline_name main
 ```
 
 ### Perform random search on hyperparameters
 ```
-neptune send --config neptune_random_search.yaml main.py train --pipeline_name main
+neptune run --config neptune_random_search.yaml main.py train --pipeline_name main
 ```
