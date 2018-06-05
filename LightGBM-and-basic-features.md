@@ -17,4 +17,4 @@ First solution uses some of the features from `application_{train, test}.csv` pr
 The model is [LightGBM](https://lightgbm.readthedocs.io/en/latest/) and is defined here: [models.py:L7](https://github.com/minerva-ml/open-solution-home-credit/blob/solution-1/models.py#L7). Model accepts parameters from the [neptune.yaml:L39](https://github.com/minerva-ml/open-solution-home-credit/blob/solution-1/neptune.yaml#L39) in case of the [single run](#single-run) or from the [neptune_random_search.yaml:L39](https://github.com/minerva-ml/open-solution-home-credit/blob/solution-1/neptune_random_search.yaml#L39) in case of the [random search](#random-search)
 
 ### Postprocessing
-We do simple predictions clipping, defined in the post [postprocessing.py#L6](https://github.com/minerva-ml/open-solution-home-credit/blob/solution-1/postprocessing.py#L6)
+We do simple predictions clipping, defined in the post [postprocessing.py:L6](https://github.com/minerva-ml/open-solution-home-credit/blob/solution-1/postprocessing.py#L6)
