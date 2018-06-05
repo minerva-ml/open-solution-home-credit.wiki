@@ -7,7 +7,7 @@
 * Make sure that you put correct paths to data: [neptune.yaml:L21](https://github.com/minerva-ml/open-solution-home-credit/blob/solution-1/neptune.yaml#L21)
 * `neptune run --config neptune.yaml main.py train_evaluate_predict --pipeline_name lightGBM`
 
-In both cases pipeline is called [lightGBM:L13](https://github.com/minerva-ml/open-solution-home-credit/blob/solution-1/pipelines.py#L13)
+In both cases pipeline is called [lightGBM](https://github.com/minerva-ml/open-solution-home-credit/blob/solution-1/pipelines.py#L13)
 
 ## Solution Overview
 ### Features
