@@ -11,10 +11,7 @@ In both cases pipeline is called [lightGBM:L13](https://github.com/minerva-ml/op
 
 ## Solution Overview
 ### Features
-First solution uses some of the features from `application_{train, test}.csv` provided explicitly in the [pipeline_config.py](https://github.com/minerva-ml/open-solution-home-credit/blob/solution-1/pipeline_config.py), that is:
-
-1. [CATEGORICAL_COLUMNS](https://github.com/minerva-ml/open-solution-home-credit/blob/solution-1/pipeline_config.py#L11)
-1. [NUMERICAL_COLUMNS](https://github.com/minerva-ml/open-solution-home-credit/blob/solution-1/pipeline_config.py#L49)
+First solution uses some of the features from `application_{train, test}.csv` provided explicitly in the [pipeline_config.py](https://github.com/minerva-ml/open-solution-home-credit/blob/solution-1/pipeline_config.py), that is [CATEGORICAL_COLUMNS](https://github.com/minerva-ml/open-solution-home-credit/blob/solution-1/pipeline_config.py#L11) and [NUMERICAL_COLUMNS](https://github.com/minerva-ml/open-solution-home-credit/blob/solution-1/pipeline_config.py#L49).
 
 ### Model
 The model is [LightGBM](https://lightgbm.readthedocs.io/en/latest/) and is defined here: [models.py:L7](https://github.com/minerva-ml/open-solution-home-credit/blob/solution-1/models.py#L7). Model accepts parameters from the [neptune.yaml:L39](https://github.com/minerva-ml/open-solution-home-credit/blob/solution-1/neptune.yaml#L39) in case of the [single run](#single-run) or from the [neptune_random_search.yaml:L39](https://github.com/minerva-ml/open-solution-home-credit/blob/solution-1/neptune_random_search.yaml#L39) in case of the [random search](#random-search)
