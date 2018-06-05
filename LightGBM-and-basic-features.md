@@ -1,5 +1,5 @@
 ## Run experiment!
-#### Random search in the hyper-parameters space (#random-search)
+#### Random search in the hyper-parameters space<a name='random-search'></a>
 * Make sure that you put correct paths to data: [neptune_random_search.yaml:L21](https://github.com/minerva-ml/open-solution-home-credit/blob/solution-1/neptune_random_search.yaml#L21)
 * `neptune run --config neptune_random_search.yaml main.py train_evaluate_predict --pipeline_name lightGBM`
 
