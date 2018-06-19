@@ -2,4 +2,4 @@
 
 ## Open Solutions
 - Solution 1: [LightGBM and basic features](LightGBM-and-basic-features)
-- Solution 2: [Sklearn algorithms and groupby features](Sklearn algorithms and groupby features)
+- Solution 2: [Sklearn algorithms and groupby features](Sklearn-algorithms-and-groupby-features)
