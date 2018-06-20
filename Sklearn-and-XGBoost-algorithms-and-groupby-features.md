@@ -41,3 +41,5 @@ Transformed that calculated features is implemented here: [GroupbyAggregations](
 XGBoost model is defined in the [models.py:L12](https://github.com/minerva-ml/open-solution-home-credit/blob/solution-2/models.py#L12) and its parameters are all listed in the configuration file:
 1. random search: [neptune_random_search.yaml:L71](https://github.com/minerva-ml/open-solution-home-credit/blob/solution-2/neptune_random_search.yaml#L71)
 2. single run: [neptune.yaml:L71](https://github.com/minerva-ml/open-solution-home-credit/blob/solution-2/neptune.yaml#L71)
+
+Besides this, your have three sklearn-based algorithm available, namely: random forest, logistic regression and support Vector Classifier.
