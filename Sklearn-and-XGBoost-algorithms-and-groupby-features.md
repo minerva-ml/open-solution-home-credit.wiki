@@ -34,10 +34,10 @@ neptune run --config neptune.yaml main.py train_evaluate_predict --pipeline_name
 ```
 
 ## Solution Overview
-### New features
+### New features :notebook:
 We have added substantial number of group-by based featurs. The recipe for extracting them is showed here: [aggregation_recipes](https://github.com/minerva-ml/open-solution-home-credit/blob/solution-2/pipeline_config.py#L146)
 Transformed that calculated features is implemented here: [GroupbyAggregations](https://github.com/minerva-ml/open-solution-home-credit/blob/solution-2/feature_extraction.py#L83)
-### New models
+### New models :computer:
 XGBoost model is defined in the [models.py:L12](https://github.com/minerva-ml/open-solution-home-credit/blob/solution-2/models.py#L12) and its parameters are all listed in the configuration file:
 1. random search: [neptune_random_search.yaml:L71](https://github.com/minerva-ml/open-solution-home-credit/blob/solution-2/neptune_random_search.yaml#L71)
 2. single run: [neptune.yaml:L71](https://github.com/minerva-ml/open-solution-home-credit/blob/solution-2/neptune.yaml#L71)
