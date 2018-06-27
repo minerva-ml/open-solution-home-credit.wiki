@@ -2,9 +2,9 @@
 * 5-fold stratified K-fold
 
 # Preprocessing
-* ## Application
-DAYS_EMPLOYED value of *365243* -> `np.nan`
-Encode as categorical the following columns:
+ * ## Application
+  *DAYS_EMPLOYED value of *365243* -> `np.nan`
+  *Encode as categorical the following columns:
 ```python
 CATEGORICAL_COLUMNS = ['CODE_GENDER', 'EMERGENCYSTATE_MODE', 'FLAG_CONT_MOBILE',
                        'FLAG_DOCUMENT_3', 'FLAG_DOCUMENT_4', 'FLAG_DOCUMENT_5', 'FLAG_DOCUMENT_6', 'FLAG_DOCUMENT_7',
@@ -23,9 +23,11 @@ CATEGORICAL_COLUMNS = ['CODE_GENDER', 'EMERGENCYSTATE_MODE', 'FLAG_CONT_MOBILE',
 * No missing value imputation
 
 # Feature Extraction
-* ## Application
+ * ## Application
+  * Raw numerical columns 
+  * Raw categorical columns
+  * Engineered features
 * ## Bureau
-* ## 
 
 # Model
 * ## LightGBM
