@@ -62,8 +62,62 @@ credit_to_income_ratio       0.007727
 income_per_person            0.006571
 phone_to_employ_ratio        0.004562
 income_credit_percentage     0.001817
-Name: TARGET, dtype: float64
 ```
+
+  * Aggregated features
+   Aggregations are constructed from recipies (all in `pipeline_config.py` like this:
+AGGREGATION_RECIPIES = [
+    (['CODE_GENDER', 'NAME_EDUCATION_TYPE'], [('AMT_ANNUITY', 'max'),
+                                              ('AMT_CREDIT', 'max'),
+                                              ('EXT_SOURCE_1', 'mean'),
+                                              ('EXT_SOURCE_2', 'mean'),
+                                              ('OWN_CAR_AGE', 'max'),
+                                              ('OWN_CAR_AGE', 'sum')]),
+]
+
+    Again features constructed from `EXT_SOURCE_...` are the most important 
+
+```
+TARGET                                                                                      1.000000
+NAME_EDUCATION_TYPE_OCCUPATION_TYPE_REG_CITY_NOT_WORK_CITY_mean_EXT_SOURCE_1                0.089964
+CODE_GENDER_NAME_EDUCATION_TYPE_OCCUPATION_TYPE_REG_CITY_NOT_WORK_CITY_mean_EXT_SOURCE_2    0.089235
+CODE_GENDER_NAME_EDUCATION_TYPE_OCCUPATION_TYPE_REG_CITY_NOT_WORK_CITY_mean_EXT_SOURCE_1    0.086676
+NAME_EDUCATION_TYPE_OCCUPATION_TYPE_mean_EXT_SOURCE_1                                       0.083520
+NAME_EDUCATION_TYPE_OCCUPATION_TYPE_mean_EXT_SOURCE_2                                       0.082742
+NAME_EDUCATION_TYPE_OCCUPATION_TYPE_REG_CITY_NOT_WORK_CITY_mean_ELEVATORS_AVG               0.078057
+OCCUPATION_TYPE_mean_EXT_SOURCE_1                                                           0.076587
+NAME_EDUCATION_TYPE_OCCUPATION_TYPE_mean_AMT_REQ_CREDIT_BUREAU_YEAR                         0.074528
+NAME_EDUCATION_TYPE_OCCUPATION_TYPE_mean_YEARS_BUILD_AVG                                    0.073816
+NAME_EDUCATION_TYPE_OCCUPATION_TYPE_mean_NONLIVINGAREA_AVG                                  0.073730
+NAME_EDUCATION_TYPE_OCCUPATION_TYPE_mean_OWN_CAR_AGE                                        0.073535
+NAME_EDUCATION_TYPE_OCCUPATION_TYPE_mean_APARTMENTS_AVG                                     0.072854
+NAME_EDUCATION_TYPE_OCCUPATION_TYPE_mean_BASEMENTAREA_AVG                                   0.072231
+CODE_GENDER_NAME_EDUCATION_TYPE_mean_EXT_SOURCE_1                                           0.071557
+NAME_EDUCATION_TYPE_OCCUPATION_TYPE_mean_AMT_CREDIT                                         0.071023
+OCCUPATION_TYPE_mean_EXT_SOURCE_2                                                           0.070659
+CODE_GENDER_ORGANIZATION_TYPE_mean_EXT_SOURCE_1                                             0.070028
+CODE_GENDER_NAME_EDUCATION_TYPE_max_OWN_CAR_AGE                                             0.067620
+CODE_GENDER_REG_CITY_NOT_WORK_CITY_mean_CNT_CHILDREN                                        0.066059
+CODE_GENDER_NAME_EDUCATION_TYPE_max_AMT_CREDIT                                              0.065317
+CODE_GENDER_NAME_EDUCATION_TYPE_max_AMT_ANNUITY                                             0.064173
+CODE_GENDER_NAME_EDUCATION_TYPE_mean_EXT_SOURCE_2                                           0.063390
+CODE_GENDER_NAME_EDUCATION_TYPE_sum_OWN_CAR_AGE                                             0.062637
+CODE_GENDER_ORGANIZATION_TYPE_mean_DAYS_REGISTRATION                                        0.052398
+CODE_GENDER_ORGANIZATION_TYPE_mean_AMT_ANNUITY                                              0.052341
+CODE_GENDER_ORGANIZATION_TYPE_mean_AMT_INCOME_TOTAL                                         0.050268
+OCCUPATION_TYPE_mean_DAYS_EMPLOYED                                                          0.050074
+CODE_GENDER_REG_CITY_NOT_WORK_CITY_mean_AMT_ANNUITY                                         0.048534
+OCCUPATION_TYPE_mean_AMT_ANNUITY                                                            0.046566
+CODE_GENDER_REG_CITY_NOT_WORK_CITY_mean_DAYS_ID_PUBLISH                                     0.040932
+OCCUPATION_TYPE_mean_DAYS_REGISTRATION                                                      0.035164
+OCCUPATION_TYPE_mean_CNT_CHILDREN                                                           0.019836
+OCCUPATION_TYPE_mean_EXT_SOURCE_3                                                           0.007225
+OCCUPATION_TYPE_mean_CNT_FAM_MEMBERS                                                        0.005959
+OCCUPATION_TYPE_mean_DAYS_BIRTH                                                             0.003795
+OCCUPATION_TYPE_mean_DAYS_ID_PUBLISH                                                        0.002663
+NAME_EDUCATION_TYPE_OCCUPATION_TYPE_mean_EXT_SOURCE_3                                       0.001598
+```
+
 * ## Bureau
 
 # Model
