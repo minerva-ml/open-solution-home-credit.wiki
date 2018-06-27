@@ -44,6 +44,26 @@ X['payment_rate'] = X['AMT_ANNUITY'] / X['AMT_CREDIT']
 X['phone_to_birth_ratio'] = X['DAYS_LAST_PHONE_CHANGE'] / X['DAYS_BIRTH']
 X['phone_to_employ_ratio'] = X['DAYS_LAST_PHONE_CHANGE'] / X['DAYS_EMPLOYED']
 ```
+`external_sources_mean` has the strongest correlation with the target
+```
+TARGET                       1.000000
+ext_sources_mean             0.222052
+credit_to_goods_ratio        0.069427
+car_to_birth_ratio           0.048824
+days_employed_percentage     0.042206
+phone_to_birth_ratio         0.033991
+credit_to_annuity_ratio      0.032102
+car_to_employ_ratio          0.030553
+children_ratio               0.021223
+annuity_income_percentage    0.014265
+payment_rate                 0.012704
+income_per_child             0.012529
+credit_to_income_ratio       0.007727
+income_per_person            0.006571
+phone_to_employ_ratio        0.004562
+income_credit_percentage     0.001817
+Name: TARGET, dtype: float64
+```
 * ## Bureau
 
 # Model
