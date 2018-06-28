@@ -119,7 +119,21 @@ NAME_EDUCATION_TYPE_OCCUPATION_TYPE_mean_EXT_SOURCE_3                           
 ```
 
 * ## Bureau
-
+ * Hand crafted features. All the info can be found in the `notebooks/eda-bureau.ipynb`
+```
+TARGET                                   1.000000
+bureau_credit_active_binary              0.105735
+bureau_debt_credit_ratio                 0.096372
+bureau_credit_enddate_percentage         0.053573
+bureau_total_customer_overdue            0.052995
+bureau_total_customer_credit             0.041768
+bureau_total_customer_debt               0.019435
+bureau_number_of_loan_types              0.018792
+bureau_average_of_past_loans_per_type    0.014492
+bureau_average_creditdays_prolonged      0.011719
+bureau_overdue_debt_ratio                0.008374
+bureau_number_of_past_loans              0.006160
+```
 # Model
 * ## LightGBM
 
