@@ -281,10 +281,9 @@ SK_ID_CURR_var_AMT_DOWN_PAYMENT            0.002022
 ```
 
 # Model
-* ## LightGBM
+* ## LightGBM CV LB
 
 ```
-# Light GBM
   lgbm__device: cpu # gpu cpu
   lgbm__boosting_type: gbdt
   lgbm__objective: binary
@@ -304,4 +303,7 @@ SK_ID_CURR_var_AMT_DOWN_PAYMENT            0.002022
   lgbm__reg_alpha: 0.05
   lgbm__scale_pos_weight: 1
 ```
+# TODO
 
+- [ ] is_missing + aggregations + projections
+- [ ] grid search lgb
