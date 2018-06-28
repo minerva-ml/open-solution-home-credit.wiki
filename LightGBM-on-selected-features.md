@@ -23,7 +23,8 @@ CATEGORICAL_COLUMNS = ['CODE_GENDER', 'EMERGENCYSTATE_MODE', 'FLAG_CONT_MOBILE',
 * No missing value imputation
 
 # Feature Extraction
- * ## Application
+ * ## Application 
+*All the info can be found in the `notebooks/eda-application.ipynb`*
   * Raw numerical columns 
   * Raw categorical columns
   * Engineered features
@@ -118,8 +119,9 @@ OCCUPATION_TYPE_mean_DAYS_ID_PUBLISH                                            
 NAME_EDUCATION_TYPE_OCCUPATION_TYPE_mean_EXT_SOURCE_3                                       0.001598
 ```
 
-* ## Bureau
- * Hand crafted features. All the info can be found in the `notebooks/eda-bureau.ipynb`
+* ## Bureau  
+*All the info can be found in the `notebooks/eda-bureau.ipynb`*
+ * Hand crafted features.
 ```
 TARGET                                   1.000000
 bureau_credit_active_binary              0.105735
@@ -134,6 +136,32 @@ bureau_average_creditdays_prolonged      0.011719
 bureau_overdue_debt_ratio                0.008374
 bureau_number_of_past_loans              0.006160
 ```
+
+  * Stat Aggregations
+```
+TARGET                                    1.000000
+SK_ID_CURR_mean_DAYS_CREDIT               0.089729
+SK_ID_CURR_min_DAYS_CREDIT                0.075248
+SK_ID_CURR_mean_DAYS_CREDIT_UPDATE        0.068927
+SK_ID_CURR_sum_DAYS_CREDIT_ENDDATE        0.053735
+SK_ID_CURR_max_DAYS_CREDIT                0.049782
+SK_ID_CURR_mean_DAYS_CREDIT_ENDDATE       0.046983
+SK_ID_CURR_min_DAYS_CREDIT_UPDATE         0.042864
+SK_ID_CURR_sum_DAYS_CREDIT                0.042000
+SK_ID_CURR_sum_DAYS_CREDIT_UPDATE         0.041404
+...
+SK_ID_CURR_min_AMT_CREDIT_SUM_DEBT        0.000242
+SK_ID_CURR_min_CNT_CREDIT_PROLONG         0.000182
+SK_ID_CURR_min_AMT_CREDIT_SUM_OVERDUE     0.000003
+```
+
+* ## Credit  
+*All the info can be found in the `notebooks/eda-credit.ipynb`*
+
+ * Hand crafted features
+
+ * Aggregated features
+
 # Model
 * ## LightGBM
 
