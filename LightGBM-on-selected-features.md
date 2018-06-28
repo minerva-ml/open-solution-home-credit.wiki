@@ -47,7 +47,6 @@ X['phone_to_employ_ratio'] = X['DAYS_LAST_PHONE_CHANGE'] / X['DAYS_EMPLOYED']
 ```
 `external_sources_mean` has the strongest correlation with the target
 ```
-TARGET                       1.000000
 ext_sources_mean             0.222052
 credit_to_goods_ratio        0.069427
 car_to_birth_ratio           0.048824
@@ -79,7 +78,6 @@ AGGREGATION_RECIPIES = [
     Again features constructed from `EXT_SOURCE_...` are the most important 
 
 ```
-TARGET                                                                                      1.000000
 NAME_EDUCATION_TYPE_OCCUPATION_TYPE_REG_CITY_NOT_WORK_CITY_mean_EXT_SOURCE_1                0.089964
 CODE_GENDER_NAME_EDUCATION_TYPE_OCCUPATION_TYPE_REG_CITY_NOT_WORK_CITY_mean_EXT_SOURCE_2    0.089235
 CODE_GENDER_NAME_EDUCATION_TYPE_OCCUPATION_TYPE_REG_CITY_NOT_WORK_CITY_mean_EXT_SOURCE_1    0.086676
@@ -123,7 +121,6 @@ NAME_EDUCATION_TYPE_OCCUPATION_TYPE_mean_EXT_SOURCE_3                           
 *All the info can be found in the `notebooks/eda-bureau.ipynb`*
  * Hand crafted features.
 ```
-TARGET                                   1.000000
 bureau_credit_active_binary              0.105735
 bureau_debt_credit_ratio                 0.096372
 bureau_credit_enddate_percentage         0.053573
@@ -139,7 +136,6 @@ bureau_number_of_past_loans              0.006160
 
   * Stat Aggregations
 ```
-TARGET                                    1.000000
 SK_ID_CURR_mean_DAYS_CREDIT               0.089729
 SK_ID_CURR_min_DAYS_CREDIT                0.075248
 SK_ID_CURR_mean_DAYS_CREDIT_UPDATE        0.068927
@@ -160,7 +156,6 @@ SK_ID_CURR_min_AMT_CREDIT_SUM_OVERDUE     0.000003
 
  * Hand crafted features
 ```
-TARGET                                     1.000000
 credit_card_drawings_atm                   0.038106
 credit_card_installments_per_loan          0.031622
 credit_card_total_instalments              0.031304
@@ -173,7 +168,6 @@ credit_card_cash_card_ratio                0.002414
 
  * Aggregated features
 ```
-TARGET                                        1.000000
 SK_ID_CURR_mean_CNT_DRAWINGS_ATM_CURRENT      0.107692
 SK_ID_CURR_max_CNT_DRAWINGS_CURRENT           0.101389
 SK_ID_CURR_mean_AMT_BALANCE                   0.087177
@@ -200,6 +194,88 @@ SK_ID_CURR_sum_CNT_DRAWINGS_OTHER_CURRENT     0.000227
 SK_ID_CURR_max_CNT_DRAWINGS_OTHER_CURRENT     0.000008
 SK_ID_CURR_min_SK_DPD                              NaN
 SK_ID_CURR_min_SK_DPD_DEF                          NaN
+```
+* ## Installments Payments
+*All the info can be found in the `notebooks/eda-installments.ipynb`*
+
+ * Aggregations
+```
+SK_ID_CURR_min_DAYS_ENTRY_PAYMENT         0.058794
+SK_ID_CURR_min_DAYS_INSTALMENT            0.058648
+SK_ID_CURR_var_DAYS_INSTALMENT            0.052273
+SK_ID_CURR_var_DAYS_ENTRY_PAYMENT         0.052071
+SK_ID_CURR_mean_DAYS_ENTRY_PAYMENT        0.043992
+SK_ID_CURR_mean_DAYS_INSTALMENT           0.043509
+SK_ID_CURR_sum_DAYS_ENTRY_PAYMENT         0.035227
+SK_ID_CURR_sum_DAYS_INSTALMENT            0.035064
+SK_ID_CURR_min_NUM_INSTALMENT_VERSION     0.032039
+SK_ID_CURR_sum_NUM_INSTALMENT_VERSION     0.030063
+SK_ID_CURR_mean_NUM_INSTALMENT_VERSION    0.027323
+SK_ID_CURR_min_AMT_PAYMENT                0.025724
+SK_ID_CURR_sum_AMT_PAYMENT                0.024375
+SK_ID_CURR_mean_AMT_PAYMENT               0.023169
+SK_ID_CURR_min_AMT_INSTALMENT             0.020257
+SK_ID_CURR_sum_AMT_INSTALMENT             0.019811
+SK_ID_CURR_max_NUM_INSTALMENT_VERSION     0.018611
+SK_ID_CURR_mean_AMT_INSTALMENT            0.018409
+SK_ID_CURR_sum_NUM_INSTALMENT_NUMBER      0.017441
+SK_ID_CURR_var_NUM_INSTALMENT_VERSION     0.011427
+SK_ID_CURR_mean_NUM_INSTALMENT_NUMBER     0.009537
+SK_ID_CURR_max_NUM_INSTALMENT_NUMBER      0.006304
+SK_ID_CURR_var_AMT_PAYMENT                0.003841
+SK_ID_CURR_max_DAYS_INSTALMENT            0.003231
+SK_ID_CURR_min_NUM_INSTALMENT_NUMBER      0.002334
+SK_ID_CURR_max_AMT_INSTALMENT             0.002324
+SK_ID_CURR_max_DAYS_ENTRY_PAYMENT         0.002298
+SK_ID_CURR_var_AMT_INSTALMENT             0.002151
+SK_ID_CURR_max_AMT_PAYMENT                0.001554
+SK_ID_CURR_var_NUM_INSTALMENT_NUMBER      0.001040
+```
+* ## Pos Cash Balance
+*All the info can be found in the `notebooks/eda-pos_cash_balance.ipynb`*
+
+ * Aggregations
+
+```
+SK_ID_CURR_min_MONTHS_BALANCE     0.055307
+SK_ID_CURR_var_MONTHS_BALANCE     0.048760
+SK_ID_CURR_sum_MONTHS_BALANCE     0.040570
+SK_ID_CURR_mean_MONTHS_BALANCE    0.034543
+SK_ID_CURR_max_SK_DPD_DEF         0.009580
+SK_ID_CURR_mean_SK_DPD_DEF        0.006496
+SK_ID_CURR_min_SK_DPD             0.005444
+SK_ID_CURR_mean_SK_DPD            0.005436
+SK_ID_CURR_sum_SK_DPD_DEF         0.004950
+SK_ID_CURR_max_SK_DPD             0.004763
+SK_ID_CURR_sum_SK_DPD             0.004740
+SK_ID_CURR_min_SK_DPD_DEF         0.004702
+SK_ID_CURR_max_MONTHS_BALANCE     0.004321
+SK_ID_CURR_var_SK_DPD_DEF         0.004076
+SK_ID_CURR_var_SK_DPD             0.003361
+```
+
+* ## Previous application 
+*All the info can be found in the `notebooks/eda-previous_application.ipynb`*
+
+ * Aggregations
+```
+SK_ID_CURR_min_DAYS_DECISION               0.053434
+SK_ID_CURR_var_DAYS_DECISION               0.048513
+SK_ID_CURR_mean_DAYS_DECISION              0.046864
+SK_ID_CURR_var_CNT_PAYMENT                 0.041960
+SK_ID_CURR_sum_RATE_DOWN_PAYMENT           0.041693
+SK_ID_CURR_max_RATE_DOWN_PAYMENT           0.040096
+SK_ID_CURR_mean_HOUR_APPR_PROCESS_START    0.035927
+SK_ID_CURR_mean_AMT_ANNUITY                0.034871
+SK_ID_CURR_mean_RATE_DOWN_PAYMENT          0.033601
+SK_ID_CURR_min_AMT_ANNUITY                 0.032249
+SK_ID_CURR_min_HOUR_APPR_PROCESS_START     0.031427
+SK_ID_CURR_max_HOUR_APPR_PROCESS_START     0.030847
+SK_ID_CURR_max_CNT_PAYMENT                 0.029439
+...
+SK_ID_CURR_sum_AMT_GOODS_PRICE             0.004662
+SK_ID_CURR_sum_AMT_APPLICATION             0.004607
+SK_ID_CURR_var_AMT_DOWN_PAYMENT            0.002022
 ```
 
 # Model
