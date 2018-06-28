@@ -155,12 +155,52 @@ SK_ID_CURR_min_CNT_CREDIT_PROLONG         0.000182
 SK_ID_CURR_min_AMT_CREDIT_SUM_OVERDUE     0.000003
 ```
 
-* ## Credit  
-*All the info can be found in the `notebooks/eda-credit.ipynb`*
+* ## Credit Card
+*All the info can be found in the `notebooks/eda-credit_card.ipynb`*
 
  * Hand crafted features
+```
+TARGET                                     1.000000
+credit_card_drawings_atm                   0.038106
+credit_card_installments_per_loan          0.031622
+credit_card_total_instalments              0.031304
+credit_card_drawings_total                 0.023680
+credit_card_number_of_loans                0.004388
+credit_card_average_of_days_past_due       0.003195
+credit_card_avg_loading_of_credit_limit    0.002944
+credit_card_cash_card_ratio                0.002414
+```
 
  * Aggregated features
+```
+TARGET                                        1.000000
+SK_ID_CURR_mean_CNT_DRAWINGS_ATM_CURRENT      0.107692
+SK_ID_CURR_max_CNT_DRAWINGS_CURRENT           0.101389
+SK_ID_CURR_mean_AMT_BALANCE                   0.087177
+SK_ID_CURR_mean_CNT_DRAWINGS_CURRENT          0.082520
+SK_ID_CURR_max_AMT_BALANCE                    0.068798
+SK_ID_CURR_min_AMT_BALANCE                    0.064163
+SK_ID_CURR_max_CNT_DRAWINGS_ATM_CURRENT       0.063729
+SK_ID_CURR_var_CNT_DRAWINGS_CURRENT           0.062892
+SK_ID_CURR_mean_MONTHS_BALANCE                0.062081
+SK_ID_CURR_min_MONTHS_BALANCE                 0.061359
+SK_ID_CURR_var_CNT_DRAWINGS_ATM_CURRENT       0.061123
+SK_ID_CURR_mean_AMT_DRAWINGS_ATM_CURRENT      0.059925
+SK_ID_CURR_sum_MONTHS_BALANCE                 0.059051
+SK_ID_CURR_var_MONTHS_BALANCE                 0.058817
+SK_ID_CURR_mean_AMT_DRAWINGS_CURRENT          0.058732
+SK_ID_CURR_max_AMT_DRAWINGS_CURRENT           0.052318
+SK_ID_CURR_sum_CNT_DRAWINGS_CURRENT           0.050685
+SK_ID_CURR_sum_CNT_DRAWINGS_ATM_CURRENT       0.049970
+SK_ID_CURR_sum_AMT_CREDIT_LIMIT_ACTUAL        0.045460
+SK_ID_CURR_sum_CNT_INSTALMENT_MATURE_CUM      0.042363
+...
+SK_ID_CURR_max_AMT_PAYMENT_CURRENT            0.000438
+SK_ID_CURR_sum_CNT_DRAWINGS_OTHER_CURRENT     0.000227
+SK_ID_CURR_max_CNT_DRAWINGS_OTHER_CURRENT     0.000008
+SK_ID_CURR_min_SK_DPD                              NaN
+SK_ID_CURR_min_SK_DPD_DEF                          NaN
+```
 
 # Model
 * ## LightGBM
