@@ -1,3 +1,5 @@
+![solution-3](https://gist.githubusercontent.com/jakubczakon/cac72983726a970690ba7c33708e100b/raw/f8766a4ef21f2e973359cef5a01d5f263196720a/home_credit_solution_3.png)
+
 # Validation
 * 5-fold stratified K-fold
 
@@ -280,7 +282,7 @@ SK_ID_CURR_var_AMT_DOWN_PAYMENT            0.002022
 
 # Model
 * ## LightGBM
-Simply used hyperparameters from this [kernel](https://www.kaggle.com/jsaguiar/updated-0-792-lb-lightgbm-with-simple-features/code) no tweaking:
+
 ```
 # Light GBM
   lgbm__device: cpu # gpu cpu
@@ -289,17 +291,17 @@ Simply used hyperparameters from this [kernel](https://www.kaggle.com/jsaguiar/u
   lgbm__metric: auc
   lgbm__number_boosting_rounds: 10000
   lgbm__early_stopping_rounds: 100
-  lgbm__learning_rate: 0.02
-  lgbm__num_leaves: 34
-  lgbm__max_depth: 8
-  lgbm__min_split_gain: 0.2
+  lgbm__learning_rate: 0.005
+  lgbm__num_leaves: 50
+  lgbm__max_depth: 20
+  lgbm__min_child_samples: 20
   lgbm__max_bin: 300  # at most 255 for device=gpu
-  lgbm__subsample: 0.87
+  lgbm__subsample: 0.6
   lgbm__subsample_freq: 0
-  lgbm__colsample_bytree: 0.95
-  lgbm__min_child_weight: 40
-  lgbm__reg_lambda: 0.04
-  lgbm__reg_alpha: 0.07
+  lgbm__colsample_bytree: 0.8
+  lgbm__min_child_weight: 4
+  lgbm__reg_lambda: 0.05
+  lgbm__reg_alpha: 0.05
   lgbm__scale_pos_weight: 1
 ```
 
