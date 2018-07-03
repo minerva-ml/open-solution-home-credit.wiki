@@ -73,6 +73,7 @@ income_credit_percentage     0.001817
 
   * Aggregated features
    Aggregations are constructed from recipies (all in `pipeline_config.py` like this:
+```python
 AGGREGATION_RECIPIES = [
     (['CODE_GENDER', 'NAME_EDUCATION_TYPE'], [('AMT_ANNUITY', 'max'),
                                               ('AMT_CREDIT', 'max'),
@@ -81,7 +82,7 @@ AGGREGATION_RECIPIES = [
                                               ('OWN_CAR_AGE', 'max'),
                                               ('OWN_CAR_AGE', 'sum')]),
 ]
-
+```
     Again features constructed from `EXT_SOURCE_...` are the most important 
 
 ```
