@@ -4,13 +4,14 @@
 * 5-fold stratified K-fold
 
 # Preprocessing
+
  * ## Application
-  *CODE_GENDER replace `XNA` with `np.nan`
-  *DAYS_EMPLOYED replace `365243` with `np.nan`
-  *NAME_FAMILY_STATUS replace `Unknown` with `np.nan`
-  *ORGANIZATION_TYPE replace `XNA` with `np.nan`
+  * CODE_GENDER replace `XNA` with `np.nan`
+  * DAYS_EMPLOYED replace `365243` with `np.nan`
+  * NAME_FAMILY_STATUS replace `Unknown` with `np.nan`
+  * ORGANIZATION_TYPE replace `XNA` with `np.nan`
   * No missing value imputation
-  *Encode as categorical the following columns:
+  * Encode as categorical the following columns:
 
 ```python
 CATEGORICAL_COLUMNS = ['CODE_GENDER', 'EMERGENCYSTATE_MODE', 'FLAG_CONT_MOBILE',
