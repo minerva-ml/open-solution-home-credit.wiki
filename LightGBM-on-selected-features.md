@@ -281,25 +281,27 @@ SK_ID_CURR_var_AMT_DOWN_PAYMENT            0.002022
 ```
 
 # Model
-* ## LightGBM CV LB
+* ## LightGBM CV 0.784 LB 0.790
 
 ```
+# Light GBM
+  lgbm_random_search_runs: 0
   lgbm__device: cpu # gpu cpu
   lgbm__boosting_type: gbdt
   lgbm__objective: binary
   lgbm__metric: auc
-  lgbm__number_boosting_rounds: 10000
-  lgbm__early_stopping_rounds: 100
-  lgbm__learning_rate: 0.005
-  lgbm__num_leaves: 50
-  lgbm__max_depth: 20
-  lgbm__min_child_samples: 20
-  lgbm__max_bin: 300  # at most 255 for device=gpu
-  lgbm__subsample: 0.6
-  lgbm__subsample_freq: 0
-  lgbm__colsample_bytree: 0.8
-  lgbm__min_child_weight: 4
-  lgbm__reg_lambda: 0.05
-  lgbm__reg_alpha: 0.05
+  lgbm__number_boosting_rounds: 500
+  lgbm__early_stopping_rounds: 50
+  lgbm__learning_rate: 0.1
+  lgbm__max_bin: 300
+  lgbm__max_depth: -1
+  lgbm__num_leaves: 100
+  lgbm__min_child_samples: 600
+  lgbm__subsample: 1.0
+  lgbm__subsample_freq: 1
+  lgbm__colsample_bytree: 0.1
+  lgbm__min_gain_to_split: 0.5
+  lgbm__reg_lambda: 50.0
+  lgbm__reg_alpha: 0.0
   lgbm__scale_pos_weight: 1
 ```
