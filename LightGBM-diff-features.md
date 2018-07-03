@@ -1,5 +1,3 @@
-![solution-3](https://gist.githubusercontent.com/jakubczakon/cac72983726a970690ba7c33708e100b/raw/f8766a4ef21f2e973359cef5a01d5f263196720a/home_credit_solution_3.png)
-
 # Validation
 * 5-fold stratified K-fold
 
