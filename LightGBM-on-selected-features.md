@@ -313,3 +313,24 @@ SK_ID_CURR_var_AMT_DOWN_PAYMENT            0.002022
 ```
 
 ![solution-3-lgb_monitor](https://gist.githubusercontent.com/jakubczakon/cac72983726a970690ba7c33708e100b/raw/118f17a5a1c2759a28050c3d1f7683f488cfb524/home_credit_solution_3_lgb.png)
+
+It shows that there is not a lot of diversity between folds (which is good) and quite a large gap between train and valid (whish is bad..ish). 
+
+Tweaking the parameters responsible for regularization like:
+
+```yaml
+  lgbm__min_child_samples: 600
+  lgbm__subsample: 1.0
+  lgbm__subsample_freq: 1
+  lgbm__colsample_bytree: 0.1
+  lgbm__min_gain_to_split: 0.5
+  lgbm__reg_lambda: 50.0
+  lgbm__reg_alpha: 0.0
+```
+
+may help. One can also investigate a bit different tree architectures. 
+As of now it is deep and wide:
+```yaml
+  lgbm__max_depth: -1
+  lgbm__num_leaves: 100
+```
