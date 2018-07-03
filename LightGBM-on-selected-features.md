@@ -311,3 +311,5 @@ SK_ID_CURR_var_AMT_DOWN_PAYMENT            0.002022
   lgbm__reg_alpha: 0.0
   lgbm__scale_pos_weight: 1
 ```
+
+[solution-3-lgb_monitor](https://gist.githubusercontent.com/jakubczakon/cac72983726a970690ba7c33708e100b/raw/118f17a5a1c2759a28050c3d1f7683f488cfb524/home_credit_solution_3_lgb.png)
