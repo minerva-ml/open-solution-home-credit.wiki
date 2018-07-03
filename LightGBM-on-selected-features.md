@@ -5,8 +5,13 @@
 
 # Preprocessing
  * ## Application
-  *DAYS_EMPLOYED value of *365243* -> `np.nan`
+  *CODE_GENDER replace `XNA` with `np.nan`
+  *DAYS_EMPLOYED replace `365243` with `np.nan`
+  *NAME_FAMILY_STATUS replace `Unknown` with `np.nan`
+  *ORGANIZATION_TYPE replace `XNA` with `np.nan`
+  * No missing value imputation
   *Encode as categorical the following columns:
+
 ```python
 CATEGORICAL_COLUMNS = ['CODE_GENDER', 'EMERGENCYSTATE_MODE', 'FLAG_CONT_MOBILE',
                        'FLAG_DOCUMENT_3', 'FLAG_DOCUMENT_4', 'FLAG_DOCUMENT_5', 'FLAG_DOCUMENT_6', 'FLAG_DOCUMENT_7',
@@ -22,7 +27,6 @@ CATEGORICAL_COLUMNS = ['CODE_GENDER', 'EMERGENCYSTATE_MODE', 'FLAG_CONT_MOBILE',
                        'WALLSMATERIAL_MODE', 'WEEKDAY_APPR_PROCESS_START']
 ```
 
-* No missing value imputation
 
 # Feature Extraction
  * ## Application 
