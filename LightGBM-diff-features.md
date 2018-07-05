@@ -29,6 +29,40 @@ OCCUPATION_TYPE_mean_DAYS_ID_PUBLISH_abs_diff                                   
 CODE_GENDER_ORGANIZATION_TYPE_mean_AMT_INCOME_TOTAL_abs_diff                                         0.002290
 OCCUPATION_TYPE_mean_CNT_FAM_MEMBERS_diff                                                            0.001500
 ```
+* Instalment Payments
+  * Hand crafted
+
+```
+TARGET                                    1.000000
+instalment_paid_late_mean                 0.028205
+last_instalment_paid_late_mean            0.026989
+instalment_paid_late_sum                  0.024870
+instalment_paid_late_in_days_min          0.014083
+last_instalment_paid_late_in_days_min     0.012402
+last_instalment_paid_late_in_days_mean    0.011999
+instalment_paid_late_in_days_mean         0.011797
+instalment_paid_late_in_days_sum          0.011590
+last_instalment_paid_late_in_days_sum     0.011505
+last_instalment_paid_late_in_days_max     0.011501
+last_instalment_paid_over_amount_std      0.010351
+instalment_paid_over_amount_sum           0.009034
+instalment_paid_late_in_days_max          0.008772
+instalment_paid_late_in_days_std          0.008682
+instalment_paid_over_sum                  0.008642
+last_instalment_paid_over_mean            0.008530
+last_instalment_paid_over_amount_sum      0.008483
+last_instalment_paid_over_amount_max      0.008421
+instalment_paid_over_amount_std           0.008273
+instalment_paid_over_amount_max           0.008270
+last_instalment_paid_over_amount_mean     0.008213
+instalment_paid_over_amount_mean          0.007711
+last_instalment_paid_over_amount_min      0.007622
+instalment_paid_over_mean                 0.007265
+instalment_paid_over_amount_min           0.006588
+last_instalment_paid_over_count           0.004973
+last_instalment_paid_late_count           0.004973
+last_instalment_paid_late_in_days_std     0.002640
+```
 
 # Model
 * ## LightGBM CV 0.784 LB 0.790
