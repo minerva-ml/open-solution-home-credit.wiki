@@ -64,5 +64,7 @@ last_instalment_paid_late_count           0.004973
 last_instalment_paid_late_in_days_std     0.002640
 ```
 
+* Added nan_count
+
 # Model
-* ## LightGBM CV 0.784 LB 0.790
+* ## LightGBM CV 0.788 LB 0.794
