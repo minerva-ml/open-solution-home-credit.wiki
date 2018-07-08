@@ -2,6 +2,34 @@
 * 5-fold stratified K-fold
 
 # Preprocessing
+* Application
+
+```python
+        X['CODE_GENDER'].replace('XNA', np.nan, inplace=True)
+        X['DAYS_EMPLOYED'].replace(365243, np.nan, inplace=True)
+        X['NAME_FAMILY_STATUS'].replace('Unknown', np.nan, inplace=True)
+        X['ORGANIZATION_TYPE'].replace('XNA', np.nan, inplace=True)
+```
+
+* Bureau
+
+```python
+        X['AMT_CREDIT_SUM'].fillna(self.fill_value, inplace=True)
+        X['AMT_CREDIT_SUM_DEBT'].fillna(self.fill_value, inplace=True)
+        X['AMT_CREDIT_SUM_OVERDUE'].fillna(self.fill_value, inplace=True)
+        X['CNT_CREDIT_PROLONG'].fillna(self.fill_value, inplace=True)
+
+```
+
+* Previous Application
+
+```python
+        X['DAYS_FIRST_DRAWING'].replace(365243, np.nan, inplace=True)
+        X['DAYS_FIRST_DUE'].replace(365243, np.nan, inplace=True)
+        X['DAYS_LAST_DUE_1ST_VERSION'].replace(365243, np.nan, inplace=True)
+        X['DAYS_LAST_DUE'].replace(365243, np.nan, inplace=True)
+        X['DAYS_TERMINATION'].replace(365243, np.nan, inplace=True)
+```
 
 # Feature Extraction
  * ## Application 
@@ -33,7 +61,6 @@ OCCUPATION_TYPE_mean_CNT_FAM_MEMBERS_diff                                       
   * Hand crafted
 
 ```
-TARGET                                    1.000000
 instalment_paid_late_mean                 0.028205
 last_instalment_paid_late_mean            0.026989
 instalment_paid_late_sum                  0.024870
@@ -66,5 +93,28 @@ last_instalment_paid_late_in_days_std     0.002640
 
 * Added nan_count
 
+* Previous Application
+
+
 # Model
-* ## LightGBM CV 0.788 LB 0.794
+* ## LightGBM CV 0.7902 LB 0.800
+
+```yaml
+  lgbm__boosting_type: gbdt
+  lgbm__objective: binary
+  lgbm__metric: auc
+  lgbm__number_boosting_rounds: 5000
+  lgbm__early_stopping_rounds: 100
+  lgbm__learning_rate: 0.1
+  lgbm__max_bin: 300
+  lgbm__max_depth: -1
+  lgbm__num_leaves: 35
+  lgbm__min_child_samples: 50
+  lgbm__subsample: 1.0
+  lgbm__subsample_freq: 1
+  lgbm__colsample_bytree: 0.2
+  lgbm__min_gain_to_split: 0.5
+  lgbm__reg_lambda: 100.0
+  lgbm__reg_alpha: 0.0
+  lgbm__scale_pos_weight: 1
+```
