@@ -90,11 +90,23 @@ last_instalment_paid_over_count           0.004973
 last_instalment_paid_late_count           0.004973
 last_instalment_paid_late_in_days_std     0.002640
 ```
+* Previous applpication
 
+```
+previous_application_prev_was_refused                           0.056848
+previous_application_days_first_drawing_last_5_credits_mean     0.050464
+previous_application_days_first_drawing_last_3_credits_mean     0.048791
+previous_application_days_decision_about_last_5_credits_mean    0.042162
+previous_application_days_first_drawing_last_1_credits_mean     0.038439
+previous_application_prev_was_approved                          0.036611
+previous_application_days_decision_about_last_3_credits_mean    0.033704
+previous_application_term_of_last_5_credits_mean                0.027091
+previous_application_term_of_last_3_credits_mean                0.021879
+previous_application_number_of_prev_application                 0.019762
+previous_application_days_decision_about_last_1_credits_mean    0.016399
+previous_application_term_of_last_1_credits_mean                0.013643
+```
 * Added nan_count
-
-* Previous Application
-
 
 # Model
 * ## LightGBM CV 0.7902 LB 0.800
