@@ -109,7 +109,7 @@ previous_application_term_of_last_1_credits_mean                0.013643
 * Added nan_count
 
 # Model
-* ## LightGBM CV 0.7902 LB 0.800
+* ## LightGBM CV 0.7905 LB 0.801
 
 ```yaml
   lgbm__boosting_type: gbdt
