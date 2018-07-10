@@ -2,7 +2,7 @@
 Here, we document our work and explain some details regarding techniques used.
 
 ## Open Solutions
-| link to code | name | local CV :crystal_ball: | LB :shipit: | link to description |
+| link to code | name | CV | LB | link to description |
 |:---:|:---:|:---:|:---:|:---:|
 |[solution 1](https://github.com/neptune-ml/open-solution-home-credit/tree/solution-1)|*chestnut* :chestnut:|???|0.742|[LightGBM and basic features](LightGBM-and-basic-features)|
 |[solution 2](https://github.com/neptune-ml/open-solution-home-credit/tree/solution-2)|*seedling* :seedling:|???|0.747|[Sklearn and XGBoost algorithms and groupby features](Sklearn-and-XGBoost-algorithms-and-groupby-features)|
