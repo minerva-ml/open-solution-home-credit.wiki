@@ -1,11 +1,11 @@
 # Tulip :tulip:
-We continue working with single model - LightGBM. Our primary focus is on features engineering. Thank to this approach we obtains significant gains on local CV and LB :trophy:.
+We continue working with single model - LightGBM. Our primary focus is on features engineering. Thanks to this approach we obtained significant gains on local CV and LB :trophy:.
 
 # Validation
-* 5-fold stratified K-fold
+* 5-fold stratified K-fold (`5` is parameter in the configuration file: [neptune.yaml#L38](https://github.com/neptune-ml/open-solution-home-credit/blob/solution-4/neptune.yaml#L38))
 
 # Preprocessing
-* Application
+### Application data 
 
 ```python
         X['CODE_GENDER'].replace('XNA', np.nan, inplace=True)
@@ -14,7 +14,7 @@ We continue working with single model - LightGBM. Our primary focus is on featur
         X['ORGANIZATION_TYPE'].replace('XNA', np.nan, inplace=True)
 ```
 
-* Bureau
+### Bureau data
 
 ```python
         X['AMT_CREDIT_SUM'].fillna(self.fill_value, inplace=True)
@@ -24,7 +24,7 @@ We continue working with single model - LightGBM. Our primary focus is on featur
 
 ```
 
-* Previous Application
+### Previous Application data
 
 ```python
         X['DAYS_FIRST_DRAWING'].replace(365243, np.nan, inplace=True)
@@ -35,11 +35,8 @@ We continue working with single model - LightGBM. Our primary focus is on featur
 ```
 
 # Feature Extraction
- * ## Application 
-*All the info can be found in the `notebooks/eda-application.ipynb`*
-
-  * Diff aggregated features. Simply take a `diff` and `absolute diff` of groubpy value with the feature value
-
+### Application data -> [eda-application.ipynb :memo:](https://github.com/neptune-ml/open-solution-home-credit/blob/solution-4/notebooks/eda-application.ipynb)
+* `Diff` aggregated features. Simply take a `diff` and `absolute diff` of groubpy value with the feature value. Correlations with target as follows:
 
 ```
 NAME_EDUCATION_TYPE_OCCUPATION_TYPE_mean_EXT_SOURCE_3_diff                                           0.180676
@@ -60,8 +57,9 @@ OCCUPATION_TYPE_mean_DAYS_ID_PUBLISH_abs_diff                                   
 CODE_GENDER_ORGANIZATION_TYPE_mean_AMT_INCOME_TOTAL_abs_diff                                         0.002290
 OCCUPATION_TYPE_mean_CNT_FAM_MEMBERS_diff                                                            0.001500
 ```
-* Instalment Payments
-  * Hand crafted
+
+### Instalment Payments data
+* Hand crafted features:
 
 ```
 instalment_paid_late_mean                 0.028205
@@ -93,7 +91,9 @@ last_instalment_paid_over_count           0.004973
 last_instalment_paid_late_count           0.004973
 last_instalment_paid_late_in_days_std     0.002640
 ```
-* Previous applpication
+
+### Previous application data
+* added `nan_count`
 
 ```
 previous_application_prev_was_refused                           0.056848
@@ -109,10 +109,9 @@ previous_application_number_of_prev_application                 0.019762
 previous_application_days_decision_about_last_1_credits_mean    0.016399
 previous_application_term_of_last_1_credits_mean                0.013643
 ```
-* Added nan_count
 
 # Model
-* ## LightGBM CV 0.7905 LB 0.801
+## LightGBM CV 0.7905 LB 0.801
 
 ```yaml
   lgbm__boosting_type: gbdt
@@ -133,8 +132,6 @@ previous_application_term_of_last_1_credits_mean                0.013643
   lgbm__reg_alpha: 0.0
   lgbm__scale_pos_weight: 1
 ```
-
-
 
 ### Pipeline diagram
 Since the diagram below is quite wide (it uses multiple input files), here is a link to the [larger version]((https://gist.githubusercontent.com/kamil-kaczmarek/b3b939797fb39752c45fdadfedba3ed9/raw/e02969beaa9e761b5fb1761947fe59672d0c8c73/hc-solution-4.png)).
