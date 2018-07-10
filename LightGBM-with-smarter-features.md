@@ -58,7 +58,7 @@ CODE_GENDER_ORGANIZATION_TYPE_mean_AMT_INCOME_TOTAL_abs_diff                    
 OCCUPATION_TYPE_mean_CNT_FAM_MEMBERS_diff                                                            0.001500
 ```
 
-### Installment Payments data
+### Installment Payments data -> [eda-installments.ipynb :memo:](https://github.com/neptune-ml/open-solution-home-credit/blob/solution-4/notebooks/eda-installments.ipynb)
 * Hand crafted features:
 
 ```
@@ -92,7 +92,7 @@ last_instalment_paid_late_count           0.004973
 last_instalment_paid_late_in_days_std     0.002640
 ```
 
-### Previous application data
+### Previous application data -> [eda-previous_application.ipynb :memo:](https://github.com/neptune-ml/open-solution-home-credit/blob/solution-4/notebooks/eda-previous_application.ipynb)
 * added `nan_count`
 
 ```
