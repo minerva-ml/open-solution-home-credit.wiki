@@ -1,3 +1,6 @@
+# Overview
+We continue working with single model - LightGBM. Our primary focus is on features engineering. Thank to this approach we obtains significant gains on local CV and LB :trophy:.
+
 # Validation
 * 5-fold stratified K-fold
 
@@ -130,3 +133,10 @@ previous_application_term_of_last_1_credits_mean                0.013643
   lgbm__reg_alpha: 0.0
   lgbm__scale_pos_weight: 1
 ```
+
+
+
+### Pipeline diagram
+Since the diagram below is quite wide (it uses multiple input files), here is a link to the [larger version]((https://gist.githubusercontent.com/kamil-kaczmarek/b3b939797fb39752c45fdadfedba3ed9/raw/e02969beaa9e761b5fb1761947fe59672d0c8c73/hc-solution-4.png)).
+
+![LightGBM-learning-curves](https://gist.githubusercontent.com/kamil-kaczmarek/b3b939797fb39752c45fdadfedba3ed9/raw/e02969beaa9e761b5fb1761947fe59672d0c8c73/hc-solution-4.png)
