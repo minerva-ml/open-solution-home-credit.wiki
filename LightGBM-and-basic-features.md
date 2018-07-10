@@ -1,3 +1,5 @@
+# chestnut :chestnut:
+
 ## Run experiment!
 #### Random search in the hyper-parameters space<a name='random-search'></a>
 * Make sure that you put correct paths to data: [neptune_random_search.yaml:L21](https://github.com/minerva-ml/open-solution-home-credit/blob/solution-1/neptune_random_search.yaml#L21). Consider your own ranges of hyper-parameters and number of runs.
