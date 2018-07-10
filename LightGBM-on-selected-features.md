@@ -285,12 +285,12 @@ SK_ID_CURR_sum_AMT_APPLICATION             0.004607
 SK_ID_CURR_var_AMT_DOWN_PAYMENT            0.002022
 ```
 
-## Validation
+# Validation
 * 5-fold stratified K-fold (`5` is parameter in the configuration file: [neptune.yaml#L38](https://github.com/neptune-ml/open-solution-home-credit/blob/master/neptune.yaml#L38))
 
-## Model
+# Model
 * We continue to use LightGBM (check [models.py#L80 :computer:](https://github.com/neptune-ml/open-solution-home-credit/blob/solution-3/src/models.py#L80))
-* Results - CV 0.784, LB 0.790 :rocket:, are obtained for the following set of hyper-parameters (check [config :spiral_notepad:](https://github.com/neptune-ml/open-solution-home-credit/blob/solution-3/neptune.yaml#L52)):
+* Results -> CV 0.784, LB 0.790 :rocket: were obtained for the following set of hyper-parameters (check [config :spiral_notepad:](https://github.com/neptune-ml/open-solution-home-credit/blob/solution-3/neptune.yaml#L52)):
 
 ```
 # Light GBM
@@ -339,5 +339,6 @@ SK_ID_CURR_var_AMT_DOWN_PAYMENT            0.002022
   lgbm__num_leaves: 100
 ```
 
-### pipeline diagram
+# pipeline diagram
+For your reference we put entire pipeline here.
 ![solution-3](https://gist.githubusercontent.com/jakubczakon/cac72983726a970690ba7c33708e100b/raw/f8766a4ef21f2e973359cef5a01d5f263196720a/home_credit_solution_3.png)
