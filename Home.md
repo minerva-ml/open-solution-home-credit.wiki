@@ -2,7 +2,7 @@
 Here we document our work and explain some details regarding techniques used.
 
 ## Open Solutions
-| solution ID | name | link |
+| solution ID | name | link to decsription |
 |:---:|:---:|:---:|
 |solution 1|*chestnut* :chestnut:|[LightGBM and basic features](LightGBM-and-basic-features)|
 |solution 2|*seedling* :seedling:|[Sklearn and XGBoost algorithms and groupby features](Sklearn-and-XGBoost-algorithms-and-groupby-features)|
