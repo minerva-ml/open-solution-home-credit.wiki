@@ -113,8 +113,8 @@ previous_application_term_of_last_1_credits_mean                0.013643
 # Model
 * We continue working with single Light-GBM model implemented here:  [models.py#L80 :computer:](https://github.com/neptune-ml/open-solution-home-credit/blob/solution-4/src/models.py#L80)
 * Results for new set of features are simple great:
-    * CV 0.7905 :fireworks: 
-    * LB 0.801 :tada:
+    * CV 0.7905  :fireworks: 
+    * LB 0.801   :tada:
 * We trained the model with following hyper-parameters (check config file for further reference -> [:ledger:](https://github.com/neptune-ml/open-solution-home-credit/blob/solution-4/neptune.yaml#L58))
 
 ```yaml
