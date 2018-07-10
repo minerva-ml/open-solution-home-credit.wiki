@@ -1,11 +1,8 @@
-![solution-3](https://gist.githubusercontent.com/jakubczakon/cac72983726a970690ba7c33708e100b/raw/f8766a4ef21f2e973359cef5a01d5f263196720a/home_credit_solution_3.png)
-
-# Validation
-* 5-fold stratified K-fold
+# Overview
+In this solution we put focus on feature engineering. We made use of the several files in the dataset: `previous-application`, `application`, `pos_cash_balance`, `installments_payments`, `bureau`.
 
 # Preprocessing
-
- * ## Application
+### Application data
   * CODE_GENDER replace `XNA` with `np.nan`
   * DAYS_EMPLOYED replace `365243` with `np.nan`
   * NAME_FAMILY_STATUS replace `Unknown` with `np.nan`
@@ -28,13 +25,12 @@ CATEGORICAL_COLUMNS = ['CODE_GENDER', 'EMERGENCYSTATE_MODE', 'FLAG_CONT_MOBILE',
                        'WALLSMATERIAL_MODE', 'WEEKDAY_APPR_PROCESS_START']
 ```
 
-
 # Feature Extraction
- * ## Application 
-*All the info can be found in the `notebooks/eda-application.ipynb`*
-  * Raw numerical columns 
-  * Raw categorical columns
-  * Engineered features
+### Application data -> [eda-application.ipynb :memo:](https://github.com/neptune-ml/open-solution-home-credit/blob/solution-3/notebooks/eda-application.ipynb)
+* Raw numerical columns 
+* Raw categorical columns
+* Engineered features
+
 ```python
 X['annuity_income_percentage'] = X['AMT_ANNUITY'] / X['AMT_INCOME_TOTAL']
 X['car_to_birth_ratio'] = X['OWN_CAR_AGE'] / X['DAYS_BIRTH']
@@ -52,7 +48,9 @@ X['payment_rate'] = X['AMT_ANNUITY'] / X['AMT_CREDIT']
 X['phone_to_birth_ratio'] = X['DAYS_LAST_PHONE_CHANGE'] / X['DAYS_BIRTH']
 X['phone_to_employ_ratio'] = X['DAYS_LAST_PHONE_CHANGE'] / X['DAYS_EMPLOYED']
 ```
-`external_sources_mean` has the strongest correlation with the target
+
+* `external_sources_mean` has the strongest correlation with the target. Check below:
+
 ```
 ext_sources_mean             0.222052
 credit_to_goods_ratio        0.069427
@@ -71,8 +69,8 @@ phone_to_employ_ratio        0.004562
 income_credit_percentage     0.001817
 ```
 
-  * Aggregated features
-   Aggregations are constructed from recipies (all in `pipeline_config.py` like this:
+* aggregated features
+Aggregations are constructed from recipes (check [pipeline_config.py :computer:](https://github.com/neptune-ml/open-solution-home-credit/blob/solution-3/src/pipeline_config.py)) like this:
 ```python
 AGGREGATION_RECIPIES = [
     (['CODE_GENDER', 'NAME_EDUCATION_TYPE'], [('AMT_ANNUITY', 'max'),
@@ -83,7 +81,8 @@ AGGREGATION_RECIPIES = [
                                               ('OWN_CAR_AGE', 'sum')]),
 ]
 ```
-    Again features constructed from `EXT_SOURCE_...` are the most important 
+
+Again features constructed from `EXT_SOURCE_X` are the most important. Check correlations below:
 
 ```
 NAME_EDUCATION_TYPE_OCCUPATION_TYPE_REG_CITY_NOT_WORK_CITY_mean_EXT_SOURCE_1                0.089964
@@ -125,9 +124,9 @@ OCCUPATION_TYPE_mean_DAYS_ID_PUBLISH                                            
 NAME_EDUCATION_TYPE_OCCUPATION_TYPE_mean_EXT_SOURCE_3                                       0.001598
 ```
 
-* ## Bureau  
-*All the info can be found in the `notebooks/eda-bureau.ipynb`*
- * Hand crafted features.
+### Bureau data -> [eda-bureau.ipynb :memo:](https://github.com/neptune-ml/open-solution-home-credit/blob/solution-3/notebooks/eda-bureau.ipynb)
+* Hand crafted features (with correlation with target):
+
 ```
 bureau_credit_active_binary              0.105735
 bureau_debt_credit_ratio                 0.096372
@@ -142,7 +141,8 @@ bureau_overdue_debt_ratio                0.008374
 bureau_number_of_past_loans              0.006160
 ```
 
-  * Stat Aggregations
+* statistical aggregations (mean, sum, min, max)
+
 ```
 SK_ID_CURR_mean_DAYS_CREDIT               0.089729
 SK_ID_CURR_min_DAYS_CREDIT                0.075248
@@ -159,10 +159,9 @@ SK_ID_CURR_min_CNT_CREDIT_PROLONG         0.000182
 SK_ID_CURR_min_AMT_CREDIT_SUM_OVERDUE     0.000003
 ```
 
-* ## Credit Card
-*All the info can be found in the `notebooks/eda-credit_card.ipynb`*
+### Credit Card data -> [eda-credit_card.ipynb :memo:](https://github.com/neptune-ml/open-solution-home-credit/blob/solution-3/notebooks/eda-credit_card.ipynb)
+* Hand crafted features (with correlation with target):
 
- * Hand crafted features
 ```
 credit_card_drawings_atm                   0.038106
 credit_card_installments_per_loan          0.031622
@@ -174,7 +173,8 @@ credit_card_avg_loading_of_credit_limit    0.002944
 credit_card_cash_card_ratio                0.002414
 ```
 
- * Aggregated features
+* statistical aggregations (mean, sum, min, max)
+
 ```
 SK_ID_CURR_mean_CNT_DRAWINGS_ATM_CURRENT      0.107692
 SK_ID_CURR_max_CNT_DRAWINGS_CURRENT           0.101389
@@ -203,10 +203,10 @@ SK_ID_CURR_max_CNT_DRAWINGS_OTHER_CURRENT     0.000008
 SK_ID_CURR_min_SK_DPD                              NaN
 SK_ID_CURR_min_SK_DPD_DEF                          NaN
 ```
-* ## Installments Payments
-*All the info can be found in the `notebooks/eda-installments.ipynb`*
+### Installments Payments data -> [eda-installments.ipynb :memo:](https://github.com/neptune-ml/open-solution-home-credit/blob/solution-3/notebooks/eda-installments.ipynb)
 
- * Aggregations
+* statistical aggregations (mean, sum, min, max)
+
 ```
 SK_ID_CURR_min_DAYS_ENTRY_PAYMENT         0.058794
 SK_ID_CURR_min_DAYS_INSTALMENT            0.058648
@@ -239,10 +239,9 @@ SK_ID_CURR_var_AMT_INSTALMENT             0.002151
 SK_ID_CURR_max_AMT_PAYMENT                0.001554
 SK_ID_CURR_var_NUM_INSTALMENT_NUMBER      0.001040
 ```
-* ## Pos Cash Balance
-*All the info can be found in the `notebooks/eda-pos_cash_balance.ipynb`*
+### Pos Cash Balance -> [eda-pos_cash_balance.ipynb :memo:](https://github.com/neptune-ml/open-solution-home-credit/blob/solution-3/notebooks/eda-pos_cash_balance.ipynb)
 
- * Aggregations
+* statistical aggregations (mean, sum, min, max)
 
 ```
 SK_ID_CURR_min_MONTHS_BALANCE     0.055307
@@ -262,10 +261,10 @@ SK_ID_CURR_var_SK_DPD_DEF         0.004076
 SK_ID_CURR_var_SK_DPD             0.003361
 ```
 
-* ## Previous application 
-*All the info can be found in the `notebooks/eda-previous_application.ipynb`*
+### Previous application data -> [eda-previous_application.ipynb :memo:](https://github.com/neptune-ml/open-solution-home-credit/blob/solution-3/notebooks/eda-previous_application.ipynb)
 
- * Aggregations
+* statistical aggregations (mean, sum, min, max)
+
 ```
 SK_ID_CURR_min_DAYS_DECISION               0.053434
 SK_ID_CURR_var_DAYS_DECISION               0.048513
@@ -286,8 +285,12 @@ SK_ID_CURR_sum_AMT_APPLICATION             0.004607
 SK_ID_CURR_var_AMT_DOWN_PAYMENT            0.002022
 ```
 
-# Model
-* ## LightGBM CV 0.784 LB 0.790
+## Validation
+* 5-fold stratified K-fold (`5` is parameter in the configuration file: [neptune.yaml#L38](https://github.com/neptune-ml/open-solution-home-credit/blob/master/neptune.yaml#L38))
+
+## Model
+* We continue to use LightGBM (check [models.py#L80 :computer:](https://github.com/neptune-ml/open-solution-home-credit/blob/solution-3/src/models.py#L80))
+* Results - CV 0.784, LB 0.790 :rocket:, are obtained for the following set of hyper-parameters (check [config :spiral_notepad:](https://github.com/neptune-ml/open-solution-home-credit/blob/solution-3/neptune.yaml#L52)):
 
 ```
 # Light GBM
@@ -312,11 +315,12 @@ SK_ID_CURR_var_AMT_DOWN_PAYMENT            0.002022
   lgbm__scale_pos_weight: 1
 ```
 
-![solution-3-lgb_monitor](https://gist.githubusercontent.com/jakubczakon/cac72983726a970690ba7c33708e100b/raw/118f17a5a1c2759a28050c3d1f7683f488cfb524/home_credit_solution_3_lgb.png)
+# Remarks
+* Diagrams below shows that there is not a lot of diversity between folds (which is good) and quite a large gap between train and valid (which is badish :wink:).
 
-It shows that there is not a lot of diversity between folds (which is good) and quite a large gap between train and valid (whish is bad..ish). 
+[![solution-3-lgb_monitor](https://gist.githubusercontent.com/jakubczakon/cac72983726a970690ba7c33708e100b/raw/118f17a5a1c2759a28050c3d1f7683f488cfb524/home_credit_solution_3_lgb.png)](https://app.neptune.ml/-/dashboard/experiment/9a938a0b-cbec-4b36-b5a0-a0f471a0aea5)
 
-Tweaking the parameters responsible for regularization like:
+* Tweaking the parameters responsible for regularization may help:
 
 ```yaml
   lgbm__min_child_samples: 600
@@ -328,9 +332,12 @@ Tweaking the parameters responsible for regularization like:
   lgbm__reg_alpha: 0.0
 ```
 
-may help. One can also investigate a bit different tree architectures. 
-As of now it is deep and wide:
+* One can also investigate a bit different tree :palm_tree: architectures. As of now it is deep and wide:
+
 ```yaml
   lgbm__max_depth: -1
   lgbm__num_leaves: 100
 ```
+
+### pipeline diagram
+![solution-3](https://gist.githubusercontent.com/jakubczakon/cac72983726a970690ba7c33708e100b/raw/f8766a4ef21f2e973359cef5a01d5f263196720a/home_credit_solution_3.png)
