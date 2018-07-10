@@ -1,7 +1,11 @@
 ## Home :house_with_garden:
+Here we document our work and explain some details regarding techniques used.
 
 ## Open Solutions
-- Solution 1: [LightGBM and basic features](LightGBM-and-basic-features)
-- Solution 2: [Sklearn and XGBoost algorithms and groupby features](Sklearn-and-XGBoost-algorithms-and-groupby-features)
-- Solution 3: [LightGBM on selected features](LightGBM-on-selected-features)
-- Solution 4: [LightGBM smarter features](LightGBM-smarter-features)
+| solution ID | name | link |
+|:---:|:---:|:---:|
+|solution 1|*chestnut* :chestnut:|[LightGBM and basic features](LightGBM-and-basic-features)|
+|solution 2|*seedling* :seedling:|[Sklearn and XGBoost algorithms and groupby features](Sklearn-and-XGBoost-algorithms-and-groupby-features)|
+|solution 3|*blossom* :blossom:|[LightGBM on selected features](LightGBM-on-selected-features)|
+|solution 4|*tulip* :tulip:|[LightGBM smarter features](LightGBM-smarter-features)|
+|solution 5|*sunflower* :sunflower:|...|
