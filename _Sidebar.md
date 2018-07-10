@@ -1,7 +1,7 @@
 ## [Home](Home)
 
 ## Open Solutions
-- Solution 1: [LightGBM and basic features](LightGBM-and-basic-features)
-- Solution 2: [Sklearn and XGBoost algorithms and groupby features](Sklearn-and-XGBoost-algorithms-and-groupby-features)
-- Solution 3: [LightGBM on selected features](LightGBM-on-selected-features)
-- Solution 4: [LightGBM smarter features](LightGBM-smarter-features)
+1. *chestnut* :chestnut:: [LightGBM and basic features](LightGBM-and-basic-features)
+2. *seedling* :seedling:: [Sklearn and XGBoost algorithms and groupby features](Sklearn-and-XGBoost-algorithms-and-groupby-features)
+3. *blossom* :blossom:: [LightGBM on selected features](LightGBM-on-selected-features)
+4. *tulip* :tulip:: [LightGBM smarter features](LightGBM-smarter-features)
