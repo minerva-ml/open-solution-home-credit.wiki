@@ -1,4 +1,4 @@
-# Overview
+# Tulip :tulip:
 We continue working with single model - LightGBM. Our primary focus is on features engineering. Thank to this approach we obtains significant gains on local CV and LB :trophy:.
 
 # Validation
