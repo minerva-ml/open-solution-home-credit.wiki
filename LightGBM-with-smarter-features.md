@@ -36,7 +36,7 @@ We continue working with single model - LightGBM. Our primary focus is on featur
 
 # Feature Extraction
 ### Application data -> [eda-application.ipynb :memo:](https://github.com/neptune-ml/open-solution-home-credit/blob/solution-4/notebooks/eda-application.ipynb)
-* `Diff` aggregated features. Simply take a `diff` and `absolute diff` of groubpy value with the feature value. Correlations with target as follows:
+* `Diff` aggregated features. Simply take a `diff` and `absolute diff` of groubpy value with the feature value.
 
 ```
 NAME_EDUCATION_TYPE_OCCUPATION_TYPE_mean_EXT_SOURCE_3_diff                                           0.180676
@@ -58,7 +58,7 @@ CODE_GENDER_ORGANIZATION_TYPE_mean_AMT_INCOME_TOTAL_abs_diff                    
 OCCUPATION_TYPE_mean_CNT_FAM_MEMBERS_diff                                                            0.001500
 ```
 
-### Instalment Payments data
+### Installment Payments data
 * Hand crafted features:
 
 ```
@@ -111,7 +111,11 @@ previous_application_term_of_last_1_credits_mean                0.013643
 ```
 
 # Model
-## LightGBM CV 0.7905 LB 0.801
+* We continue working with single Light-GBM model implemented here:  [models.py#L80 :computer:](https://github.com/neptune-ml/open-solution-home-credit/blob/solution-4/src/models.py#L80)
+* Results for new set of features are simple great:
+    * CV 0.7905 :fireworks: 
+    * LB 0.801 :tada:
+* We trained the model with following hyper-parameters (check config file for further reference -> [:ledger:](https://github.com/neptune-ml/open-solution-home-credit/blob/solution-4/neptune.yaml#L58))
 
 ```yaml
   lgbm__boosting_type: gbdt
@@ -133,7 +137,7 @@ previous_application_term_of_last_1_credits_mean                0.013643
   lgbm__scale_pos_weight: 1
 ```
 
-### Pipeline diagram
+# Pipeline diagram
 Since the diagram below is quite wide (it uses multiple input files), here is a link to the [larger version]((https://gist.githubusercontent.com/kamil-kaczmarek/b3b939797fb39752c45fdadfedba3ed9/raw/e02969beaa9e761b5fb1761947fe59672d0c8c73/hc-solution-4.png)).
 
 ![LightGBM-learning-curves](https://gist.githubusercontent.com/kamil-kaczmarek/b3b939797fb39752c45fdadfedba3ed9/raw/e02969beaa9e761b5fb1761947fe59672d0c8c73/hc-solution-4.png)
