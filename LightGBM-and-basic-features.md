@@ -1,4 +1,5 @@
 # chestnut :chestnut:
+[:chestnut: code](https://github.com/neptune-ml/open-solution-home-credit/tree/solution-1)
 
 ## Run experiment!
 #### Random search in the hyper-parameters space<a name='random-search'></a>
