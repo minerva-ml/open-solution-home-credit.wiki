@@ -1,4 +1,6 @@
 # Tulip :tulip:
+[:tulip: code](https://github.com/neptune-ml/open-solution-home-credit/tree/solution-4)
+
 We continue working with single model - LightGBM. Our primary focus is on features engineering. Thanks to this approach we obtained significant gains on local CV and LB :trophy:.
 
 # Validation
