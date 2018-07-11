@@ -1,4 +1,6 @@
 # Blossom :blossom:
+[:blossom: code](https://github.com/neptune-ml/open-solution-home-credit/tree/solution-3)
+
 In this solution we put focus on feature engineering. We made use of the several files in the dataset: `previous-application`, `application`, `pos_cash_balance`, `installments_payments`, `bureau`.
 
 # Preprocessing
