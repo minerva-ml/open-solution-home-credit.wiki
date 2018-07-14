@@ -1,5 +1,6 @@
 ## Home :house_with_garden:
-Here, we document our work and explain some details regarding techniques used.
+* Here, we document our work and explain some details regarding techniques used.
+* [Step by step installation](Step-by-step-installation)
 
 ## Open Solutions
 | link to code | name | CV | LB | link to description |
