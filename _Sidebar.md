@@ -1,4 +1,5 @@
 ## [Home](Home)
+* [Step by step installation](Step-by-step-installation)
 
 ## Open Solutions
 1. *chestnut* :chestnut:: [LightGBM and basic features](LightGBM-and-basic-features)
