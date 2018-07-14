@@ -2,18 +2,18 @@
 * Python3.5 on Ubuntu 16.04 machine
 
 ## :desktop_computer: Installation
-### 1. :snake: environment
+### :snake: environment
 Install requirements in your Python3.5 environment, *(preferably create new environment: `virtualenv home-credit -p python3.5`)*
 ```bash
 pip3 install -r requirements.txt
 ```
 
-### 2. :spiral_notepad: Code
-1. Clone repository
+### :spiral_notepad: Code
+Clone repository
 ```bash
 git clone https://github.com/minerva-ml/open-solution-home-credit.git
 ```
-1. Update data directories in the [neptune.yaml](https://github.com/minerva-ml/open-solution-home-credit/blob/master/neptune.yaml) configuration file, specifically:
+Update data directories in the [neptune.yaml](https://github.com/minerva-ml/open-solution-home-credit/blob/master/neptune.yaml) configuration file, specifically:
 ```yaml
 project: ORGANIZATION/home-credit   # ORGANIZATION is your user-name.
 
@@ -32,12 +32,12 @@ project: ORGANIZATION/home-credit   # ORGANIZATION is your user-name.
   experiment_directory:           YOUR/PATH/WORKDIR
 ```
 
-### 3. :trident: Neptune setup
+### :trident: Neptune setup
 1. Register to the [neptune.ml](https://neptune.ml) _(if you wish to use it)_
 2. Go to the [neptune.ml](https://neptune.ml), log in and create project `Home-Credit-Default-Risk` (button at the top left side of the screen).
 
-### 4. :microscope: Run experiment
-1. Run experiment based on [LightGBM](https://github.com/neptune-ml/open-solution-home-credit/wiki/LightGBM-with-smarter-features):
+### :microscope: Run experiment
+Run experiment based on [LightGBM](https://github.com/neptune-ml/open-solution-home-credit/wiki/LightGBM-with-smarter-features):
 
 :trident:
 ```bash
@@ -50,6 +50,7 @@ neptune run main.py train_evaluate_predict --pipeline_name lightGBM
 python main.py -- train_evaluate_predict --pipeline_name lightGBM
 ```
 
-1. collect submit from `experiment_directory` specified in the [neptune.yaml](https://github.com/minerva-ml/open-solution-home-credit/blob/master/neptune.yaml)
+Collect submit from `experiment_directory` specified in the [neptune.yaml](https://github.com/minerva-ml/open-solution-home-credit/blob/master/neptune.yaml)
+#
 
 Happy training :smiley:
