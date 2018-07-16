@@ -42,12 +42,12 @@ Run experiment based on [LightGBM](https://github.com/neptune-ml/open-solution-h
 :trident:
 ```bash
 neptune login
-neptune run main.py train_evaluate_predict --pipeline_name lightGBM
+neptune run main.py train_evaluate_predict_cv --pipeline_name lightGBM
 ```
 
 :snake:
 ```bash
-python main.py -- train_evaluate_predict --pipeline_name lightGBM
+python main.py -- train_evaluate_predict_cv --pipeline_name lightGBM
 ```
 
 Collect submit from `experiment_directory` specified in the [neptune.yaml](https://github.com/minerva-ml/open-solution-home-credit/blob/master/neptune.yaml)
