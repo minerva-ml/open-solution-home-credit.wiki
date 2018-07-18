@@ -129,7 +129,6 @@ last_loan_SK_DPD_DEF_sum                            0.002150
 ```
 
 ```
-TARGET                        1.000000
 60_period_trend_SK_DPD_DEF    0.010600
 60_period_trend_SK_DPD        0.009394
 6_period_trend_SK_DPD_DEF     0.004313
