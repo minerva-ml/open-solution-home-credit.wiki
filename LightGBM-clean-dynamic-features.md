@@ -174,4 +174,4 @@ last_loan_SK_DPD_DEF_sum                            0.002150
 # Pipeline diagram
 Since the diagram below is quite wide (it uses multiple input files), here is a link to the [larger version](https://gist.githubusercontent.com/jakubczakon/cac72983726a970690ba7c33708e100b/raw/36b1da8a23f9226e4e936c176d7d928024ed7c00/home_credit_solution_5_pipeline.png).
 
-[![HC-solution-4](https://gist.githubusercontent.com/kamil-kaczmarek/b3b939797fb39752c45fdadfedba3ed9/raw/e02969beaa9e761b5fb1761947fe59672d0c8c73/hc-solution-4.png)](https://gist.githubusercontent.com/kamil-kaczmarek/b3b939797fb39752c45fdadfedba3ed9/raw/e02969beaa9e761b5fb1761947fe59672d0c8c73/hc-solution-4.png)
+[![HC-solution-4](https://gist.githubusercontent.com/jakubczakon/cac72983726a970690ba7c33708e100b/raw/36b1da8a23f9226e4e936c176d7d928024ed7c00/home_credit_solution_5_pipeline.png)](https://gist.githubusercontent.com/jakubczakon/cac72983726a970690ba7c33708e100b/raw/36b1da8a23f9226e4e936c176d7d928024ed7c00/home_credit_solution_5_pipeline.png)
