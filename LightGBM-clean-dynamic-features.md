@@ -89,8 +89,57 @@ Dividing the short-term by long-term features was added. It may not give much in
 
 ### POS Cash Balance application data -> [eda-pos_cash_balance.ipynb :memo:](https://github.com/neptune-ml/open-solution-home-credit/blob/solution-5/notebooks/eda-pos_cash_balance.ipynb)
 
+Below 3 feature groups generated for pos cash balance
+
 ```
-TODO
+last_10_pos_cash_paid_late_with_tolerance_mean             0.052731
+last_50_pos_cash_paid_late_with_tolerance_mean             0.048322
+all_installment_pos_cash_paid_late_with_tolerance_mean     0.047050
+last_10_pos_cash_paid_late_mean                            0.043763
+last_50_pos_cash_paid_late_with_tolerance_count            0.043304
+last_50_pos_cash_paid_late_count                           0.043304
+all_installment_pos_cash_paid_late_count                   0.035632
+all_installment_pos_cash_paid_late_with_tolerance_count    0.035632
+last_50_pos_cash_paid_late_mean                            0.032820
+all_installment_pos_cash_paid_late_mean                    0.030616
+...
+last_1_SK_DPD_DEF_max                                      0.003592
+last_50_SK_DPD_min                                         0.003585
+last_50_SK_DPD_DEF_min                                     0.002355
+last_1_pos_cash_paid_late_count                                 NaN
+last_1_pos_cash_paid_late_with_tolerance_count                  NaN
+```
+
+```
+last_loan_pos_cash_paid_late_with_tolerance_mean    0.049801
+last_loan_pos_cash_paid_late_mean                   0.042730
+last_loan_pos_cash_paid_late_with_tolerance_sum     0.028442
+last_loan_pos_cash_paid_late_sum                    0.015614
+last_loan_SK_DPD_std                                0.007400
+last_loan_SK_DPD_DEF_std                            0.007180
+last_loan_SK_DPD_max                                0.006939
+last_loan_SK_DPD_DEF_max                            0.006845
+last_loan_SK_DPD_mean                               0.006002
+last_loan_SK_DPD_sum                                0.004737
+last_loan_pos_cash_paid_late_count                  0.003446
+last_loan_SK_DPD_DEF_mean                           0.003391
+last_loan_SK_DPD_DEF_min                            0.003115
+last_loan_SK_DPD_min                                0.002458
+last_loan_SK_DPD_DEF_sum                            0.002150
+```
+
+```
+TARGET                        1.000000
+60_period_trend_SK_DPD_DEF    0.010600
+60_period_trend_SK_DPD        0.009394
+6_period_trend_SK_DPD_DEF     0.004313
+12_period_trend_SK_DPD_DEF    0.004157
+30_period_trend_SK_DPD_DEF    0.003879
+30_period_trend_SK_DPD        0.003474
+6_period_trend_SK_DPD         0.001397
+12_period_trend_SK_DPD        0.000429
+1_period_trend_SK_DPD              NaN
+1_period_trend_SK_DPD_DEF          NaN
 ```
 
 # Model
