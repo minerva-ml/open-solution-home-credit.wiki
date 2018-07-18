@@ -42,7 +42,7 @@ Run experiment based on [LightGBM](https://github.com/neptune-ml/open-solution-h
 :trident:
 ```bash
 neptune login
-neptune run main.py train_evaluate_predict_cv --pipeline_name lightGBM
+neptune run --config configs/neptune.yaml main.py train_evaluate_predict_cv --pipeline_name lightGBM
 ```
 
 :snake:
