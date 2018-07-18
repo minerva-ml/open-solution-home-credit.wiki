@@ -87,7 +87,7 @@ Dividing the short-term by long-term features was added. It may not give much in
         return features
 ```
 
-### POS Cash Balance application data -> [eda-previous_application.ipynb :memo:](https://github.com/neptune-ml/open-solution-home-credit/blob/solution-5/notebooks/eda-pos_cash_balance.ipynb)
+### POS Cash Balance application data -> [eda-pos_cash_balance.ipynb :memo:](https://github.com/neptune-ml/open-solution-home-credit/blob/solution-5/notebooks/eda-pos_cash_balance.ipynb)
 
 ```
 TODO
