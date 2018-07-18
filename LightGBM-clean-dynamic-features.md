@@ -147,7 +147,7 @@ last_loan_SK_DPD_DEF_sum                            0.002150
 * Results for new set of features are simple great:
     * CV 0.7950 :fireworks: 
     * LB 0.804 :tada:
-* We trained the model with following hyper-parameters (check [config file :ledger:](https://github.com/neptune-ml/open-solution-home-credit/blob/solution-5/configs/neptune.yaml#L58)):
+* We trained the model with following hyper-parameters (check [config file :ledger:](https://github.com/neptune-ml/open-solution-home-credit/blob/solution-5/configs/neptune.yaml#L62)):
 
 ```yaml
 # Light GBM
