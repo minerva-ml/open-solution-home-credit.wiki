@@ -31,6 +31,7 @@ We realized that before we were cleaning tables only for hand-crafted features a
 ```
 
 # Feature Extraction
+Altogether we are using **1092** features in our solution (it does need some pruning:) ) 
 ### Application data -> [eda-application.ipynb :memo:](https://github.com/neptune-ml/open-solution-home-credit/blob/solution-5/notebooks/eda-application.ipynb)
 * Hand Crafted features
 
