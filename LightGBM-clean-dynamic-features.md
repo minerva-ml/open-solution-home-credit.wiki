@@ -4,7 +4,7 @@
 We continue working with single model - LightGBM. Our primary focus is on features engineering. Thanks to this approach we obtained significant gains on local CV and LB :trophy:.
 
 # Validation
-* 5-fold stratified K-fold (`5` is parameter in the configuration file: [neptune.yaml#L38](https://github.com/neptune-ml/open-solution-home-credit/blob/solution-5/neptune.yaml#L38))
+* 5-fold stratified K-fold (`5` is parameter in the configuration file: [neptune.yaml#L38](https://github.com/neptune-ml/open-solution-home-credit/blob/solution-5/configs/neptune.yaml#L38))
 
 # Preprocessing
 We realized that before we were cleaning tables only for hand-crafted features and not aggregations which is obviously a mistake. We have fixed it in this release.
@@ -147,7 +147,7 @@ last_loan_SK_DPD_DEF_sum                            0.002150
 * Results for new set of features are simple great:
     * CV 0.7950 :fireworks: 
     * LB 0.804 :tada:
-* We trained the model with following hyper-parameters (check [config file :ledger:](https://github.com/neptune-ml/open-solution-home-credit/blob/solution-5/neptune.yaml#L58)):
+* We trained the model with following hyper-parameters (check [config file :ledger:](https://github.com/neptune-ml/open-solution-home-credit/blob/solution-5/configs/neptune.yaml#L58)):
 
 ```yaml
 # Light GBM
