@@ -9,4 +9,4 @@
 |[solution 2](https://github.com/neptune-ml/open-solution-home-credit/tree/solution-2)|*seedling* :seedling:|?|0.747|[Sklearn and XGBoost algorithms and groupby features](Sklearn-and-XGBoost-algorithms-and-groupby-features)|
 |[solution 3](https://github.com/neptune-ml/open-solution-home-credit/tree/solution-3)|*blossom* :blossom:|0.7840|0.790|[LightGBM on selected features](LightGBM-on-selected-features)|
 |[solution 4](https://github.com/neptune-ml/open-solution-home-credit/tree/solution-4)|*tulip* :tulip: |0.7905|0.801|[LightGBM with smarter features](LightGBM-with-smarter-features)|
-|solution 5|*sunflower* :sunflower:|||[LightGBM clean dynamic features](LightGBM-clean-dynamic-features)|
+|solution 5|*sunflower* :sunflower:|0.7950|0.804|[LightGBM clean dynamic features](LightGBM-clean-dynamic-features)|
