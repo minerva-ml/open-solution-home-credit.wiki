@@ -13,7 +13,7 @@ Clone repository
 ```bash
 git clone https://github.com/minerva-ml/open-solution-home-credit.git
 ```
-Update data directories in the [neptune.yaml](https://github.com/minerva-ml/open-solution-home-credit/blob/master/neptune.yaml) configuration file, specifically:
+Update data directories in the [neptune.yaml](https://github.com/neptune-ml/open-solution-home-credit/blob/master/configs/neptune.yaml) configuration file, specifically:
 ```yaml
 project: ORGANIZATION/home-credit   # ORGANIZATION is your user-name.
 
@@ -37,7 +37,7 @@ project: ORGANIZATION/home-credit   # ORGANIZATION is your user-name.
 2. Go to the [neptune.ml](https://neptune.ml), log in and create project `Home-Credit-Default-Risk` (button at the top left side of the screen).
 
 ### :microscope: Run experiment
-Run experiment based on [LightGBM](https://github.com/neptune-ml/open-solution-home-credit/wiki/LightGBM-with-smarter-features):
+Run experiment based on [LightGBM](https://github.com/neptune-ml/open-solution-home-credit/wiki/LightGBM-clean-dynamic-features):
 
 :trident:
 ```bash
@@ -50,7 +50,7 @@ neptune run --config configs/neptune.yaml main.py train_evaluate_predict_cv --pi
 python main.py -- train_evaluate_predict_cv --pipeline_name lightGBM
 ```
 
-Collect submit from `experiment_directory` specified in the [neptune.yaml](https://github.com/minerva-ml/open-solution-home-credit/blob/master/neptune.yaml)
+Collect submit from `experiment_directory` specified in the [neptune.yaml](https://github.com/neptune-ml/open-solution-home-credit/blob/master/configs/neptune.yaml)
 #
 
 Happy training :smiley:
