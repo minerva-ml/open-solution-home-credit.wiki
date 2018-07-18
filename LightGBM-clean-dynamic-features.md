@@ -1,0 +1,128 @@
+# Sunflower :sunflower:
+[:sunflower: code](https://github.com/neptune-ml/open-solution-home-credit/tree/solution-5)
+
+We continue working with single model - LightGBM. Our primary focus is on features engineering. Thanks to this approach we obtained significant gains on local CV and LB :trophy:.
+
+# Validation
+* 5-fold stratified K-fold (`5` is parameter in the configuration file: [neptune.yaml#L38](https://github.com/neptune-ml/open-solution-home-credit/blob/solution-5/neptune.yaml#L38))
+
+# Preprocessing
+We realized that before we were cleaning tables only for hand-crafted features and not aggregations which is obviously a mistake. We have fixed it in this release.
+
+### Application data 
+
+```python
+        X['DAYS_LAST_PHONE_CHANGE'].replace(0, np.nan, inplace=True)
+```
+
+### Bureau data
+
+```python
+        bureau['DAYS_CREDIT_ENDDATE'][bureau['DAYS_CREDIT_ENDDATE'] < -40000] = np.nan
+        bureau['DAYS_CREDIT_UPDATE'][bureau['DAYS_CREDIT_UPDATE'] < -40000] = np.nan
+        bureau['DAYS_ENDDATE_FACT'][bureau['DAYS_ENDDATE_FACT'] < -40000] = np.nan
+```
+
+### Credit Card data
+
+```python
+        credit_card['AMT_DRAWINGS_ATM_CURRENT'][credit_card['AMT_DRAWINGS_ATM_CURRENT'] < 0] = np.nan
+        credit_card['AMT_DRAWINGS_CURRENT'][credit_card['AMT_DRAWINGS_CURRENT'] < 0] = np.nan
+```
+
+# Feature Extraction
+### Application data -> [eda-application.ipynb :memo:](https://github.com/neptune-ml/open-solution-home-credit/blob/solution-5/notebooks/eda-application.ipynb)
+* Hand Crafted features
+
+```
+credit_per_child            0.033503
+credit_per_person           0.023462
+child_to_non_child_ratio    0.020943
+credit_per_non_child        0.020244
+cnt_non_child               0.012195
+income_per_non_child        0.001947
+```
+
+* Aggregation features:
+Adding more numerical values over which aggregations are performed helped considerably.
+We are now using the following:
+
+```python
+cols_to_agg = ['AMT_CREDIT', 
+               'AMT_ANNUITY',
+               'AMT_INCOME_TOTAL',
+               'AMT_GOODS_PRICE', 
+               'EXT_SOURCE_1',
+               'EXT_SOURCE_2',
+               'EXT_SOURCE_3',
+               'OWN_CAR_AGE',
+               'REGION_POPULATION_RELATIVE',
+               'DAYS_REGISTRATION',
+               'CNT_CHILDREN',
+               'CNT_FAM_MEMBERS',
+               'DAYS_ID_PUBLISH',
+               'DAYS_BIRTH',
+               'DAYS_EMPLOYED'
+]
+```
+
+### Installment Payments data -> [eda-installments.ipynb :memo:](https://github.com/neptune-ml/open-solution-home-credit/blob/solution-5/notebooks/eda-installments.ipynb)
+* Hand crafted features:
+
+Dividing the short-term by long-term features was added. It may not give much in terms of correlation but it helps when using tree-based models.
+
+```python
+    def last_k_installment_features_with_fractions(gr, periods, period_fractions):
+        features = InstallmentPaymentsFeatures.last_k_installment_features(gr, periods)
+
+        for short_period, long_period in period_fractions:
+            short_feature_names = get_feature_names_by_period(features, short_period)
+            long_feature_names = get_feature_names_by_period(features, long_period)
+
+            for short_feature, long_feature in zip(short_feature_names, long_feature_names):
+                old_name_chunk = '_{}_'.format(short_period)
+                new_name_chunk = '_{}by{}_fraction_'.format(short_period, long_period)
+                fraction_feature_name = short_feature.replace(old_name_chunk, new_name_chunk)
+                features[fraction_feature_name] = safe_div(features[short_feature], features[long_feature])
+        return features
+```
+
+### POS Cash Balance application data -> [eda-previous_application.ipynb :memo:](https://github.com/neptune-ml/open-solution-home-credit/blob/solution-5/notebooks/eda-pos_cash_balance.ipynb)
+
+```
+TODO
+```
+
+# Model
+* We continue working with single Light-GBM model implemented here:  [models.py#L80 :computer:](https://github.com/neptune-ml/open-solution-home-credit/blob/solution-5/src/models.py#L80)
+* Results for new set of features are simple great:
+    * CV 0.7950 :fireworks: 
+    * LB 0.804 :tada:
+* We trained the model with following hyper-parameters (check [config file :ledger:](https://github.com/neptune-ml/open-solution-home-credit/blob/solution-5/neptune.yaml#L58)):
+
+```yaml
+# Light GBM
+  lgbm__boosting_type: gbdt
+  lgbm__objective: binary
+  lgbm__metric: auc
+  lgbm__number_boosting_rounds: 5000
+  lgbm__early_stopping_rounds: 100
+  lgbm__learning_rate: 0.02
+  lgbm__max_bin: 300
+  lgbm__max_depth: -1
+  lgbm__num_leaves: 30
+  lgbm__min_child_samples: 70
+  lgbm__subsample: 1.0
+  lgbm__subsample_freq: 1
+  lgbm__colsample_bytree: 0.05
+  lgbm__min_gain_to_split: 0.5
+  lgbm__reg_lambda: 100
+  lgbm__reg_alpha: 0.0
+  lgbm__scale_pos_weight: 1
+  lgbm__is_unbalance: False
+```
+
+# Pipeline diagram
+Since the diagram below is quite wide (it uses multiple input files), here is a link to the [larger version](https://gist.githubusercontent.com/kamil-kaczmarek/b3b939797fb39752c45fdadfedba3ed9/raw/e02969beaa9e761b5fb1761947fe59672d0c8c73/hc-solution-4.png).
+
+[![HC-solution-4](https://gist.githubusercontent.com/kamil-kaczmarek/b3b939797fb39752c45fdadfedba3ed9/raw/e02969beaa9e761b5fb1761947fe59672d0c8c73/hc-solution-4.png)](https://gist.githubusercontent.com/kamil-kaczmarek/b3b939797fb39752c45fdadfedba3ed9/raw/e02969beaa9e761b5fb1761947fe59672d0c8c73/hc-solution-4.png)
