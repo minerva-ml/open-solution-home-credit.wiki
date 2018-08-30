@@ -7,3 +7,4 @@
 3. *blossom* :blossom:: [LightGBM on selected features](LightGBM-on-selected-features)
 4. *tulip* :tulip:: [LightGBM with smarter features](LightGBM-with-smarter-features)
 5. *sunflower* :sunflower:: [LightGBM clean dynamic features](LightGBM-clean-dynamic-features)
+6. *four leaf clover* :four_leaf_clover:: [Stacking by feature diversity and model diversity](Stacking-by-feature-diversity-and-model-diversity)
