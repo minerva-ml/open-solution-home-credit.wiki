@@ -29,7 +29,7 @@ We refactored the feature engineering so that it extracts all the features from 
 
 Then we used stacking on all the out of fold predictions we had:
 * out of fold predictions stacking with LightGBM got CV 0.7972 [neptune experiment](https://app.neptune.ml/-/dashboard/experiment/32f350ef-4837-4460-978c-0bcd9573d952)
-* out of fold predictions + features (specified in the [neptune_stacking.yaml](https://github.com/neptune-ml/open-solution-home-credit/blob/master/configs/neptune_stacking.yaml) got CV 0.7975 [neptune experiment](https://app.neptune.ml/-/dashboard/experiment/3f0ebc80-cc7c-423d-b3d5-11ac2abbdc72)
+* out of fold predictions + features (specified in the [neptune_stacking.yaml](https://github.com/neptune-ml/open-solution-home-credit/blob/master/configs/neptune_stacking.yaml) CV 0.7975 [neptune experiment](https://app.neptune.ml/-/dashboard/experiment/3f0ebc80-cc7c-423d-b3d5-11ac2abbdc72)
 
 
 # Pipeline diagram
