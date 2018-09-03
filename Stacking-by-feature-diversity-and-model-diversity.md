@@ -3,16 +3,6 @@
 
 We added model and feature diversity and used stacking to combine the results.
 
-# Validation
-
-# Preprocessing
-
-### Application data 
-
-### Bureau data
-
-### Credit Card data
-
 # Feature Extraction
 We refactored the feature engineering so that it extracts all the features from train/valid/test in one go and later the features are divided by idx.
 
