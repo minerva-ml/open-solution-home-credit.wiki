@@ -1,4 +1,4 @@
-# Four_leaf_clover :four_leaf_clover:
+# Four leaf clover :four_leaf_clover:
 [:four_leaf_clover: code](https://github.com/neptune-ml/open-solution-home-credit/tree/solution-6)
 
 We added model and feature diversity and used stacking to combine the results.
