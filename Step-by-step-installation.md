@@ -33,8 +33,8 @@ project: ORGANIZATION/home-credit   # ORGANIZATION is your user-name.
 ```
 
 ### :trident: Neptune setup
-1. Register to the [neptune.ml](http://bit.ly/2HHbSEy) _(if you wish to use it)_
-2. Go to the [neptune.ml](http://bit.ly/2HHbSEy), log in and create project `Home-Credit-Default-Risk` (button at the top left side of the screen).
+1. Register to the [neptune.ml](http://bit.ly/2TkoL9G) _(if you wish to use it)_
+2. Go to the [neptune.ml](http://bit.ly/2TkoL9G), log in and create project `Home-Credit-Default-Risk` (button at the top left side of the screen).
 
 ### :microscope: Run experiment
 Run experiment based on [LightGBM](https://github.com/neptune-ml/open-solution-home-credit/wiki/LightGBM-clean-dynamic-features):
